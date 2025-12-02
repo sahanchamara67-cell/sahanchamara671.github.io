@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Download Site</title>
+
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f5f5f5;
+        padding:20px;
+        text-align:center;
+    }
+    .container{
+        max-width:700px;
+        margin:auto;
+        background:#fff;
+        padding:20px;
+        border-radius:10px;
+        box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+    video{
+        width:100%;
+        border-radius:10px;
+    }
+    .btn{
+        display:block;
+        width:100%;
+        padding:12px;
+        margin-top:10px;
+        background:#2196f3;
+        color:#fff;
+        border-radius:5px;
+        text-decoration:none;
+        font-size:18px;
+        font-weight:bold;
+    }
+    .like-btn{
+        background:#e91e63;
+    }
+    .share-area button{
+        margin:5px;
+        padding:10px 20px;
+        border:none;
+        border-radius:5px;
+        background:#4caf50;
+        color:white;
+        cursor:pointer;
+    }
+    #comments{
+        margin-top:20px;
+        text-align:left;
+    }
+    #comments div{
+        background:#eee;
+        padding:10px;
+        margin-top:8px;
+        border-radius:5px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>📥 Watch & Download Video</h2>
+
+<!-- 🔥 Video Player -->
+<video controls>
+    <source src="https://www.dropbox.com/scl/fi/m6u6ahox7jfa7cektlp56/Dude.mp4?rlkey=1g6h4wa07y82t43jtdcq26nh2&st=6nusiczo&raw=1" type="video/mp4">
+</video>
+
+<!-- ❤️ Like Button -->
+<button class="btn like-btn" onclick="likeVideo()">❤️ Like (<span id="likeCount">0</span>)</button>
+
+<!-- 🔗 Download Button -->
+<a class="btn" href="DROPBOX_VIDEO_LINK" download>⬇ Download Video</a>
+
+<!-- 📤 Share Buttons -->
+<div class="share-area">
+    <h3>🔗 Share</h3>
+    <button onclick="share('facebook')">Facebook</button>
+    <button onclick="share('whatsapp')">WhatsApp</button>
+    <button onclick="share('twitter')">Twitter</button>
+</div>
+
+<!-- 💬 Comment Section -->
+<h3>💬 Leave a Comment</h3>
+<input type="text" id="commentInput" placeholder="Write a comment..." style="width:100%;padding:10px;">
+<button class="btn" onclick="addComment()">Post Comment</button>
+
+<div id="comments"></div>
+
+</div>
+
+<script>
+let likeCount = 0;
+
+// ❤️ Like
+function likeVideo(){
+    likeCount++;
+    document.getElementById("likeCount").innerText = likeCount;
+}
+
+// 💬 Comments
+function addComment(){
+    let text = document.getElementById("commentInput").value;
+    if(text.trim() === "") return;
+
+    let c = document.createElement("div");
+    c.innerText = text;
+
+    document.getElementById("comments").appendChild(c);
+    document.getElementById("commentInput").value = "";
+}
+
+// 📤 Share Buttons
+function share(platform){
+    let url = window.location.href;
+
+    if(platform === "facebook"){
+        window.open("https://www.facebook.com/sharer/sharer.php?u=" + url);
+    }
+    if(platform === "whatsapp"){
+        window.open("https://wa.me/?text=Check this video: " + url);
+    }
+    if(platform === "twitter"){
+        window.open("https://twitter.com/intent/tweet?url=" + url);
+    }
+}
+</script>
+
+</body>
+</html>
